@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyFlow – Smart Study Planner</title>
+  <meta name="description" content="StudyFlow – Your intelligent study companion. Generate study plans, prioritize subjects, manage notes, and track exam preparation." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== STICKY UNIFIED HEADER ===== -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-left" id="navbar-logo" style="cursor: pointer;">
+      <div class="app-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      </div>
+      <div>
+        <h1 class="app-title">StudyFlow</h1>
+        <p class="app-subtitle">Plan Smarter. Study Better.</p>
+      </div>
+    </div>
+
+    <div class="topbar-center">
+      <nav class="main-nav" id="mainNav">
+        <!-- App Tab triggers -->
+        <button class="nav-tab-btn active" data-tab="dashboard">Dashboard</button>
+        <button class="nav-tab-btn" data-tab="subjects">Subjects</button>
+        <button class="nav-tab-btn" data-tab="planner">Planner</button>
+        <button class="nav-tab-btn" data-tab="notes">Notes</button>
+        <button class="nav-tab-btn" data-tab="timer">Timer</button>
+      </nav>
+    </div>
+
+  </header>
+
+
+
+
+
+  <!-- ============================================================
+       VIEW 2: APPLICATION WORKSPACE VIEW
+       ============================================================ -->
+  <main id="app-view">
+    <!-- ===== QUOTE BANNER ===== -->
+    <div class="quote-banner" id="quoteBanner">
+      <span class="quote-icon">❝</span>
+      <div class="quote-content">
+        <p class="quote-text" id="quoteText">Loading quote...</p>
+        <p class="quote-author" id="quoteAuthor">— AUTHOR</p>
+      </div>
+      <button class="icon-btn quote-refresh" id="quoteRefresh" title="New quote" aria-label="New quote">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+      </button>
+    </div>
+
+    <!-- ===== TAB PANELS ===== -->
+
+    <!-- ── DASHBOARD TAB ── -->
+    <div class="tab-panel active" id="panel-dashboard">
+      <div class="main-grid">
+
+        <!-- LEFT COLUMN -->
+        <div class="col-left">
+
+          <!-- Readiness Score -->
+          <section class="card glow-card" id="readinessSection">
+            <div class="card-header">
+              <span class="card-icon">🎯</span>
+              <h2>Study Readiness Score</h2>
+            </div>
+            <div class="readiness-layout">
+              <div class="readiness-circle-wrap">
+                <svg class="readiness-svg" viewBox="0 0 120 120">
+                  <circle class="readiness-track" cx="60" cy="60" r="50"/>
+                  <circle class="readiness-ring" id="readinessRing" cx="60" cy="60" r="50"
+                    stroke-dasharray="314" stroke-dashoffset="314"/>
+                </svg>
+                <div class="readiness-center">
+                  <span class="readiness-score" id="readinessScore">0</span>
+                  <span class="readiness-denom">/ 100</span>
+                </div>
+              </div>
+              <div class="readiness-info">
+                <div class="readiness-status" id="readinessStatus">–</div>
+                <ul class="readiness-breakdown" id="readinessBreakdown"></ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- Progress Tracking -->
+          <section class="card" id="progressSection">
+            <div class="card-header">
+              <span class="card-icon">✅</span>
+              <h2>Progress Tracking</h2>
+            </div>
+            <div class="stat-row">
+              <div class="stat-box">
+                <p class="stat-val" id="dayStreak">0</p>
+                <p class="stat-label">🔥 Day Streak</p>
+              </div>
+              <div class="stat-box">
+                <p class="stat-val" id="completionRate">0%</p>
+                <p class="stat-label">📊 Avg Prep</p>
+              </div>
+              <div class="stat-box">
+                <p class="stat-val" id="totalSubjects">0</p>
+                <p class="stat-label">📚 Subjects</p>
+              </div>
+            </div>
+            <label class="checkbox-row" id="todayStudiedRow">
+              <input type="checkbox" id="todayStudied" />
+              <span>Today's Study Completed</span>
+            </label>
+            <div class="streak-bar-wrap">
+              <div class="streak-bar-label">
+                <span>Monthly Streak Progress</span>
+                <span id="streakLabel">0 / 30 Days</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="streakFill"></div>
+              </div>
+            </div>
+            <!-- Per-subject prep bars -->
+            <div id="subjectProgressList" class="subject-progress-list"></div>
+          </section>
+
+          <!-- Daily Study Goal -->
+          <section class="card" id="goalSection">
+            <div class="card-header">
+              <span class="card-icon">⏱️</span>
+              <h2>Daily Study Goal</h2>
+            </div>
+            <div class="goal-row">
+              <div class="goal-info">
+                <p>Target: <strong id="goalTarget">5</strong> hrs</p>
+                <p>Logged: <strong id="goalLogged">0</strong> hrs today</p>
+              </div>
+              <button class="btn-outline" id="logSessionBtn">+ Log Session</button>
+            </div>
+            <div class="progress-track" style="margin-bottom:10px">
+              <div class="progress-fill accent" id="goalFill"></div>
+            </div>
+            <div class="goal-set-row">
+              <label>Daily target (hrs):
+                <input type="number" id="goalTargetInput" min="1" max="24" value="5" />
+              </label>
+              <button class="btn-outline" id="setGoalBtn">Set Goal</button>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- RIGHT COLUMN -->
+        <div class="col-right">
+
+          <!-- Today's Recommendations -->
+          <section class="card glow-card" id="recommendSection">
+            <div class="card-header">
+              <span class="card-icon">💡</span>
+              <h2>Recommended For Today</h2>
+            </div>
+            <div id="recommendList" class="recommend-list">
+              <p class="empty-text">Add subjects with topics to get recommendations.</p>
+            </div>
+          </section>
+
+          <!-- Exam Countdown -->
+          <section class="card" id="countdownSection">
+            <div class="card-header">
+              <span class="card-icon">⏳</span>
+              <h2>Exam Countdown</h2>
+            </div>
+            <div id="countdownList" class="countdown-list">
+              <p class="empty-text">No exams added yet.</p>
+            </div>
+          </section>
+
+          <!-- Important Topics -->
+          <section class="card" id="topicsSection">
+            <div class="card-header">
+              <span class="card-icon">⭐</span>
+              <h2>Important Topics
+                <span class="important-count-badge" id="importantCountBadge">0</span>
+              </h2>
+            </div>
+            <div id="topicsContainer" class="topics-container">
+              <p class="empty-text">Add a subject to track important topics.</p>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SUBJECTS TAB ── -->
+    <div class="tab-panel" id="panel-subjects">
+      <div class="main-grid single-col">
+        <section class="card" id="subjectSection">
+          <div class="card-header">
+            <span class="card-icon">📋</span>
+            <h2>Subject Management</h2>
+          </div>
+          <form id="subjectForm" class="subject-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="subjectName">Subject Name</label>
+                <input type="text" id="subjectName" placeholder="e.g., Chemistry, Calculus" required />
+              </div>
+              <div class="form-group">
+                <label for="subjectDate">Exam Date</label>
+                <input type="date" id="subjectDate" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="subjectPrep">Preparation %</label>
+                <input type="number" id="subjectPrep" min="0" max="100" placeholder="0–100" required />
+              </div>
+              <div class="form-group">
+                <label for="subjectDifficulty">Difficulty</label>
+                <select id="subjectDifficulty">
+                  <option value="Easy">Easy</option>
+                  <option value="Medium" selected>Medium</option>
+                  <option value="Hard">Hard</option>
+                </select>
+              </div>
+            </div>
+            <input type="hidden" id="subjectId" />
+            <div class="form-actions">
+              <button type="submit" class="btn-primary" id="submitBtn">+ Add Subject</button>
+              <button type="button" class="btn-outline" id="cancelEditBtn" style="display:none;width:auto">✕ Cancel</button>
+            </div>
+          </form>
+
+          <div class="subject-list-header">Added Subjects</div>
+          <div id="subjectList" class="subject-list"></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- ── PLANNER TAB ── -->
+    <div class="tab-panel" id="panel-planner">
+      <div class="main-grid single-col">
+        <section class="card" id="planSection">
+          <div class="card-header">
+            <span class="card-icon">📅</span>
+            <h2>Smart Study Plan</h2>
+          </div>
+          <div class="plan-actions">
+            <button class="btn-primary" id="generatePlanBtn" style="width:auto;padding:10px 24px">⚡ Generate Smart Plan</button>
+            <button class="btn-outline" id="exportBtn">⬇ Export Plan</button>
+          </div>
+          <div id="planOutput" class="plan-output"></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- ── NOTES TAB ── -->
+    <div class="tab-panel" id="panel-notes">
+      <div class="main-grid single-col">
+        <section class="card" id="notesSection">
+          <div class="card-header">
+            <span class="card-icon">📝</span>
+            <h2>Notes</h2>
+            <span class="autosave-indicator" id="autosaveIndicator">Saved ✓</span>
+          </div>
+          <div id="notesContainer" class="notes-container">
+            <p class="empty-text">Add a subject to manage notes.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- ── TIMER TAB ── -->
+    <div class="tab-panel" id="panel-timer">
+      <div class="main-grid single-col">
+        <section class="card timer-card" id="timerSection">
+          <div class="card-header">
+            <span class="card-icon">⏱️</span>
+            <h2>Pomodoro Timer</h2>
+          </div>
+          <div class="timer-mode-btns">
+            <button class="timer-mode-btn active" data-mode="pomodoro" id="modePomo">🍅 Pomodoro (25m)</button>
+            <button class="timer-mode-btn" data-mode="short" id="modeShort">☕ Short Break (5m)</button>
+            <button class="timer-mode-btn" data-mode="long" id="modeLong">🌿 Long Break (15m)</button>
+          </div>
+          <div class="timer-circle-wrap">
+            <svg class="timer-svg" viewBox="0 0 200 200">
+              <circle class="timer-track" cx="100" cy="100" r="88"/>
+              <circle class="timer-ring" id="timerRing" cx="100" cy="100" r="88"
+                stroke-dasharray="552.9" stroke-dashoffset="0"/>
+            </svg>
+            <div class="timer-center">
+              <div class="timer-display" id="timerDisplay">25:00</div>
+              <div class="timer-label" id="timerLabel">Focus Session</div>
+            </div>
+          </div>
+          <div class="timer-controls">
+            <button class="btn-timer-ctrl" id="timerStart">▶ Start</button>
+            <button class="btn-timer-ctrl secondary" id="timerReset">↺ Reset</button>
+          </div>
+          <div class="timer-sessions">
+            <span>Sessions today: <strong id="sessionCount">0</strong></span>
+            <span>Total focus: <strong id="totalFocusTime">0m</strong></span>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===== UNIVERSAL FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="footer-info">
+      <span>👩‍💻 Designed &amp; Developed by <strong>Bhumika</strong></span>
+      <span>✉ Contact: <a href="mailto:bhumika23826@gmail.com">bhumika23826@gmail.com</a></span>
+    </div>
+    <a href="https://digitalheroesco.com" target="_blank" rel="noopener noreferrer" class="heroes-btn">Built for Digital Heroes</a>
+    <p class="copyright">© 2025 StudyFlow – Smart Session Planner. All rights reserved.</p>
+  </footer>
+
+  <!-- ===== TOAST CONTAINER ===== -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- ===== MODAL: Log Session ===== -->
+  <div id="logModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>📝 Log Study Session</h3>
+        <button class="icon-btn" id="logClose" aria-label="Close">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <label>Hours studied
+        <input type="number" id="logHoursInput" min="0.1" step="0.1" placeholder="e.g. 2.5" />
+      </label>
+      <div class="modal-btns">
+        <button class="btn-primary" id="logConfirm">Add Hours</button>
+        <button class="btn-outline" id="logCancel">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MODAL: Syllabus Topics Manager ===== -->
+  <div id="syllabusModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-box modal-wide">
+      <div class="modal-header">
+        <h3 id="syllabusModalTitle">Manage Topics</h3>
+        <button class="icon-btn" id="syllabusClose" aria-label="Close modal">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <!-- Topic stats bar -->
+      <div class="syllabus-stats" id="syllabusStats"></div>
+      <!-- Add topic input -->
+      <div class="syllabus-add-row">
+        <input type="text" id="syllabusTopicInput" placeholder="Enter topic name..." />
+        <button class="btn-primary syllabus-add-btn" id="syllabusAddBtn">+ Add</button>
+      </div>
+      <!-- Topic list -->
+      <ul class="syllabus-list" id="syllabusList"></ul>
+      <!-- Edit inline input (hidden by default) -->
+      <div class="syllabus-edit-row" id="syllabusEditRow" style="display:none">
+        <input type="text" id="syllabusEditInput" placeholder="Edit topic..." />
+        <button class="btn-primary" id="syllabusEditConfirm">Save</button>
+        <button class="btn-outline" id="syllabusEditCancel">Cancel</button>
+      </div>
+      <input type="hidden" id="syllabusSubjectId" />
+      <input type="hidden" id="syllabusEditIdx" />
+    </div>
+  </div>
+
+  <!-- ===== MODAL: Delete Confirm ===== -->
+  <div id="deleteModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>🗑️ Delete Subject</h3>
+      </div>
+      <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:18px">Are you sure you want to delete <strong id="deleteSubjectName"></strong>? This cannot be undone.</p>
+      <div class="modal-btns">
+        <button class="btn-danger" id="deleteConfirm">Delete</button>
+        <button class="btn-outline" id="deleteCancel">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
